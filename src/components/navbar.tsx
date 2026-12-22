@@ -29,41 +29,19 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-bg-warm/95 backdrop-blur-md shadow-sm"
-          : "bg-bg-warm/95 backdrop-blur-sm"
-      }`}
-    >
+    <header className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ${scrolled ? "bg-bg-warm/95 backdrop-blur-md shadow-sm" : "bg-bg-warm/95 backdrop-blur-sm"}`}>
       <nav aria-label="Navigasi utama" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
-            onClick={() => setIsOpen(false)}
-          >
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" onClick={() => setIsOpen(false)}>
             <div className="p-0.5 rounded-xl ring-1 ring-accent/35 bg-white shadow-xs">
-              <Image
-                src="/images/logos/logo-yayasan.png"
-                alt={`Logo ${SITE_INFO.nama}`}
-                className="h-9 w-9 object-contain"
-                width={36}
-                height={36}
-                loading="eager"
-              />
+              <Image src="/images/logos/logo-yayasan.png" alt={`Logo ${SITE_INFO.nama}`} className="h-9 w-9 object-contain" width={36} height={36} loading="eager" />
             </div>
             <div className="leading-tight">
-              <span className="block font-heading font-bold text-base sm:text-lg text-primary tracking-tight">
-                {SITE_INFO.namaPendek}
-              </span>
-              <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-widest text-accent-hover">
-                Bani Yusuf Al-Masum
-              </span>
+              <span className="block font-heading font-bold text-base sm:text-lg text-primary tracking-tight">{SITE_INFO.namaPendek}</span>
+              <span className="sm:block text-[10px] font-semibold uppercase tracking-widest text-primary-hover">Bani Yusuf Al-Masum</span>
             </div>
           </Link>
 
@@ -75,14 +53,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative text-sm font-medium transition-colors py-1 ${
-                    active ? "text-primary font-semibold" : "text-[#2c3a37] hover:text-primary"
-                  }`}
+                  className={`relative text-sm font-medium transition-colors py-1 ${active ? "text-primary font-semibold" : "text-[#2c3a37] hover:text-primary"}`}
                 >
                   {link.name}
-                  {active && (
-                    <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-gradient-to-r from-accent via-accent-bright to-accent" />
-                  )}
+                  {active && <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-gradient-to-r from-accent via-accent-bright to-accent" />}
                 </Link>
               );
             })}
@@ -110,10 +84,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div
-          id="mobile-nav-menu"
-          className="lg:hidden bg-bg-warm border-b border-accent/25 shadow-xl"
-        >
+        <div id="mobile-nav-menu" className="lg:hidden bg-bg-warm border-b border-accent/25 shadow-xl">
           <div className="w-full max-w-7xl mx-auto px-4 py-4 space-y-1.5">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
@@ -124,9 +95,7 @@ export default function Navbar() {
                   aria-current={active ? "page" : undefined}
                   onClick={() => setIsOpen(false)}
                   className={`flex items-center px-4 py-3 text-base font-medium rounded-xl transition-colors touch-target ${
-                    active
-                      ? "bg-primary/10 text-primary font-semibold border border-accent/25"
-                      : "text-[#2c3a37] hover:text-primary hover:bg-primary/5"
+                    active ? "bg-primary/10 text-primary font-semibold border border-accent/25" : "text-[#2c3a37] hover:text-primary hover:bg-primary/5"
                   }`}
                 >
                   {link.name}

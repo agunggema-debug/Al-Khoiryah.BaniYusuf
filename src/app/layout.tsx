@@ -34,24 +34,12 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_INFO.nama}`,
     default: `${SITE_INFO.nama} | Pendidikan Islam TK, MI & Ponpes`,
   },
-  description:
-    "Website resmi dan portal SPMB Yayasan Al-Khoiriyah Bani Yusuf Al-Masum - TK, MI, dan Pondok Pesantren terpercaya.",
-  keywords: [
-    "yayasan al-khoiriyah",
-    "TK Islam",
-    "MI",
-    "Madrasah Ibtidaiyah",
-    "Pondok Pesantren",
-    "SPMB",
-    "PPDB",
-    "pendidikan islam",
-    "bani yusuf al masum",
-  ],
+  description: "Website resmi dan portal SPMB Yayasan Al-Khoiriyah Bani Yusuf Al-Masum - TK, MI, dan Pondok Pesantren terpercaya.",
+  keywords: ["yayasan al-khoiriyah", "TK Islam", "MI", "Madrasah Ibtidaiyah", "Pondok Pesantren", "SPMB", "PPDB", "pendidikan islam", "bani yusuf al masum"],
   authors: [{ name: SITE_INFO.nama }],
   openGraph: {
     title: SITE_INFO.nama,
-    description:
-      "Website resmi dan portal SPMB Yayasan Al-Khoiriyah Bani Yusuf Al-Masum - TK, MI, dan Ponpes.",
+    description: "Website resmi dan portal SPMB Yayasan Al-Khoiriyah Bani Yusuf Al-Masum - TK, MI, MDTA dan Ponpes.",
     type: "website",
     locale: "id_ID",
     siteName: SITE_INFO.nama,
@@ -74,9 +62,9 @@ const organizationJsonLd = {
   foundingDate: String(SITE_INFO.tahunBerdiri),
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Jl. Raya Bani Yusuf",
-    addressLocality: "Kec. Al-Masum",
-    addressRegion: "Kabupaten Al-Khoiriyah",
+    streetAddress: "Jl. Selacau No.24, Kp. Sinarmukti RT.03, RW.04 Ds. Salacau Kec. Batujajar Kab. Bandung Barat",
+    addressLocality: "Kec. Selacau",
+    addressRegion: "Kabupaten Bandung Barat",
     addressCountry: "ID",
   },
   department: [
@@ -100,11 +88,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<LayoutProps<"/">>) {
   return (
-    <html
-      lang="id"
-      className={`${inter.variable} ${plusJakartaSans.variable} ${nunito.variable} ${amiri.variable} h-full antialiased scroll-smooth`}
-      data-scroll-behavior="smooth"
-    >
+    <html lang="id" className={`${inter.variable} ${plusJakartaSans.variable} ${nunito.variable} ${amiri.variable} h-full antialiased scroll-smooth`} data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col bg-bg-warm text-text-dark">
         <script
           type="application/ld+json"
