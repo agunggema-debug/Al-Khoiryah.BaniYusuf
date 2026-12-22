@@ -1,22 +1,22 @@
 import { z } from "zod";
 
-export const JENJANG_VALUES = ["tk", "mi", "ponpes"] as const;
+export const JENJANG_VALUES = ["tk", "mi", "mdta", "ponpes"] as const;
 export const JALUR_VALUES = ["reguler", "prestasi", "afirmasi"] as const;
 export const STATUS_VALUES = ["pending", "verified", "rejected", "accepted"] as const;
-export const PAYMENT_STATUS_VALUES = [
-  "belum_bayar",
-  "menunggu_konfirmasi",
-  "lunas",
-] as const;
+export const PAYMENT_STATUS_VALUES = ["belum_bayar", "menunggu_konfirmasi", "lunas"] as const;
 
 export const ALLOWED_DOC_TYPES = ["KK", "Akta", "Pas Foto"] as const;
 
 export const documentMetaSchema = z.object({
   jenis: z.enum(ALLOWED_DOC_TYPES),
   namaFile: z.string().min(1).max(200),
-  ukuranBytes: z.number().int().nonnegative().max(2 * 1024 * 1024, {
-    error: "Ukuran file maksimal 2 MB.",
-  }),
+  ukuranBytes: z
+    .number()
+    .int()
+    .nonnegative()
+    .max(2 * 1024 * 1024, {
+      error: "Ukuran file maksimal 2 MB.",
+    }),
   tipeMime: z.string().min(1).max(100),
 });
 
@@ -27,37 +27,19 @@ export const spmbRegistrationSchema = z.object({
   jalur: z.enum(JALUR_VALUES, {
     error: "Silakan pilih jalur pendaftaran.",
   }),
-  namaAnak: z
-    .string()
-    .trim()
-    .min(3, "Nama lengkap anak minimal 3 karakter.")
-    .max(120, "Nama terlalu panjang."),
-  tempatLahir: z
-    .string()
-    .trim()
-    .min(2, "Tempat lahir wajib diisi.")
-    .max(80, "Tempat lahir terlalu panjang."),
+  namaAnak: z.string().trim().min(3, "Nama lengkap anak minimal 3 karakter.").max(120, "Nama terlalu panjang."),
+  tempatLahir: z.string().trim().min(2, "Tempat lahir wajib diisi.").max(80, "Tempat lahir terlalu panjang."),
   tanggalLahir: z
     .string()
     .trim()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Tanggal lahir tidak valid (YYYY-MM-DD)."),
-  namaAyah: z
-    .string()
-    .trim()
-    .min(2, "Nama ayah wajib diisi.")
-    .max(120, "Nama ayah terlalu panjang."),
-  namaIbu: z
-    .string()
-    .trim()
-    .min(2, "Nama ibu wajib diisi.")
-    .max(120, "Nama ibu terlalu panjang."),
+  namaAyah: z.string().trim().min(2, "Nama ayah wajib diisi.").max(120, "Nama ayah terlalu panjang."),
+  namaIbu: z.string().trim().min(2, "Nama ibu wajib diisi.").max(120, "Nama ibu terlalu panjang."),
   nomorHp: z
     .string()
     .trim()
     .regex(/^(08|628|\+628)\d{7,12}$/, "Masukkan nomor WhatsApp/HP Indonesia yang valid (contoh: 081234567890)."),
-  email: z
-    .union([z.literal(""), z.email({ error: "Format email tidak valid." })])
-    .optional(),
+  email: z.union([z.literal(""), z.email({ error: "Format email tidak valid." })]).optional(),
   dokumen: z.array(documentMetaSchema).max(5).default([]),
 });
 

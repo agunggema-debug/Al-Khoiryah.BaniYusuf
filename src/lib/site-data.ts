@@ -1,4 +1,4 @@
-export type JenjangKey = "tk" | "mi" | "ponpes";
+export type JenjangKey = "tk" | "mi" | "mdta" | "ponpes";
 export type JalurKey = "reguler" | "prestasi" | "afirmasi";
 
 export const SITE_INFO = {
@@ -86,6 +86,31 @@ export const JENJANG_LIST: JenjangInfo[] = [
     iconBgClass: "bg-accent/10 text-accent-hover border-accent/25",
   },
   {
+    key: "mdta",
+    name: "MDTA",
+    fullName: "Madrasah Diniyah Takmiliyah Awaliyah",
+    usia: "7–12 tahun",
+    fokus: "Akademik & penguatan agama",
+    tahfidz: "Juz 30 & Juz 29",
+    asrama: "Tidak tersedia",
+    desc: "Satuan pendidikan keagamaan Islam nonformal di Indonesia (jenjang dasar, setara SD/MI) yang ditempuh selama 4 tahun dengan minimal 18 jam pelajaran per minggu di bawah naungan Kementerian Agama.",
+    logo: "/images/logos/mdta.png",
+    gelombang: "Gelombang 1: Des – Feb | Gelombang 2: Mar – Jun",
+    biayaPendaftaran: 200000,
+    biayaMasuk: 2500000,
+    sppPerBulan: 225000,
+    biayaAsramaPerBulan: 0,
+    keunggulan: [
+      "Kurikulum nasional terintegrasi dengan mata pelajaran agama",
+      "Program unggulan Tahfidz Al-Qur'an Juz 30 & Juz 29",
+      "Pembiasaan Bahasa Arab dan Bahasa Inggris dasar",
+      "Ekstrakurikuler Pramuka, olahraga, seni Islami, dan literasi",
+    ],
+    badgeClass: "bg-accent/15 text-accent-hover",
+    accentTextClass: "text-accent-hover",
+    iconBgClass: "bg-accent/10 text-accent-hover border-accent/25",
+  },
+  {
     key: "ponpes",
     name: "Ponpes",
     fullName: "Pondok Pesantren",
@@ -110,7 +135,8 @@ export const JENJANG_LIST: JenjangInfo[] = [
 export const JENJANG_MAP: Record<JenjangKey, JenjangInfo> = {
   tk: JENJANG_LIST[0],
   mi: JENJANG_LIST[1],
-  ponpes: JENJANG_LIST[2],
+  mdta: JENJANG_LIST[2],
+  ponpes: JENJANG_LIST[3],
 };
 
 export const JALUR_OPTIONS: { value: JalurKey; label: string; desc: string }[] = [
@@ -155,9 +181,9 @@ export const SPMB_STEPS = [
 ];
 
 export const STATS = [
-  { value: 1200, suffix: "+", label: "Santri & Siswa Aktif" },
-  { value: 45, suffix: "+", label: "Tenaga Pendidik" },
-  { value: 17, suffix: "", label: "Tahun Pengabdian" },
+  { value: 500, suffix: "+", label: "Santri & Siswa Aktif" },
+  { value: 20, suffix: "+", label: "Tenaga Pendidik" },
+  { value: 7, suffix: "", label: "Tahun Pengabdian" },
   { value: 30, suffix: "+", label: "Prestasi Lomba" },
 ];
 
