@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-primary: #0b5a53;
+  --color-primary-deep: #063b36;
+  --color-primary-hover: #0e6f66;
+  --color-primary-alt: #10b981;
+  --color-accent: #d4a12a;
+  --color-accent-bright: #f59e0b;
+  --color-accent-hover: #b8871c;
+  --color-gold-soft: #f3e6c1;
+  --color-bg-warm: #faf8f3;
+  --color-bg-cream: #f4efe4;
+  --color-text-dark: #1b2826;
+  --color-text-light: #5c6b68;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-heading: var(--font-plus-jakarta-sans), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-warm);
+  color: var(--color-text-dark);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  background-image: radial-gradient(rgba(11, 90, 83, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hero-kenburns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-hero-kenburns {
+  animation: hero-kenburns 9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-float-slow,
+  .animate-hero-kenburns {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Subtle Islamic 8-point geometric star lattice (rub al-hizb motif) */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230b5a53' stroke-opacity='0.06' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.islamic-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4a12a' stroke-opacity='0.14' stroke-width='0.9'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.islamic-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.islamic-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f3e6c1' stroke-opacity='0.09' stroke-width='0.9'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Gold corner filigree frame for elevated cards */
+.islamic-frame {
+  position: relative;
+  border: 1px solid rgba(212, 161, 42, 0.35);
+}
+
+.islamic-frame::before,
+.islamic-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #d4a12a;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.islamic-frame::before {
+  top: 6px;
+  left: 6px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 4px;
+}
+
+.islamic-frame::after {
+  bottom: 6px;
+  right: 6px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 4px;
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 161, 42, 0.55) 20%,
+    #f3e6c1 50%,
+    rgba(212, 161, 42, 0.55) 80%,
+    transparent 100%
+  );
+}
+
+/* Touch targets for mobile accessibility */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Card hover refinement */
+.islamic-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.islamic-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 161, 42, 0.45);
+  box-shadow:
+    0 20px 30px -10px rgba(6, 59, 54, 0.14),
+    0 8px 12px -6px rgba(212, 161, 42, 0.08);
+}
+
+/* Jenjang card top accent */
+.jenjang-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.jenjang-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #063b36 0%, #0b5a53 30%, #d4a12a 50%, #0b5a53 70%, #063b36 100%);
+}
+
+/* Responsive typography scale */
+.text-responsive-h1 {
+  font-size: 2.05rem;
+  line-height: 1.18;
+}
+
+@media (min-width: 640px) {
+  .text-responsive-h1 {
+    font-size: 2.65rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive-h1 {
+    font-size: 3.15rem;
+    line-height: 1.14;
+  }
+}
+
+.text-responsive-h2 {
+  font-size: 1.75rem;
+  line-height: 1.28;
+}
+
+@media (min-width: 768px) {
+  .text-responsive-h2 {
+    font-size: 2.3rem;
+  }
 }
