@@ -41,7 +41,7 @@ export default function Navbar() {
             </div>
             <div className="leading-tight">
               <span className="block font-heading font-bold text-base sm:text-lg text-primary tracking-tight">{SITE_INFO.namaPendek}</span>
-              <span className="sm:block text-[10px] font-semibold uppercase tracking-widest text-primary-hover">Bani Yusuf Al-Masum</span>
+              <span className="sm:block text-base font-semibold text-primary-hover">Bani Yusuf Al-Masum</span>
             </div>
           </Link>
 
